@@ -22,6 +22,7 @@ char airportMapping[][5] = {
 
 #define BAUD_RATE 115200
 #define INTERVAL_MILLIS 300000 // every five minutes
+#define HTTP_TIMEOUT_MILLIS 15000
 
 // JSON Filter doc.
 StaticJsonDocument<200> filter;
@@ -56,6 +57,7 @@ uint32_t get_color(const char *flight_rule)
     }
     return retval;
 }
+
 /**
  * Fetch the weather for a given ICAO airport code from AVWX, and set the relevant NeoPixel index to the correct color.
  */
@@ -67,9 +69,11 @@ void fetchWeather(char *code, int pixel)
         WiFiClient client;
         HTTPClient http;
         String icao = code;
-        String url = "http://avwx.rest/api/metar/" + icao + "?format=json&onfail=cache&token=" + SECRET_AVWX_TOKEN;
+        String url = "http://avwx.rest/api/summary/" + icao + "?format=json&onfail=cache&token=" + SECRET_AVWX_TOKEN;
 
         // fetch the API Response
+        http.useHTTP10(true); // to avoid chunked responses and timeouts.
+        http.setTimeout(HTTP_TIMEOUT_MILLIS);
         http.begin(client, url);
         int httpResponseCode = http.GET();
         uint32_t rgb = 0; // RGB color for NeoPixel
@@ -102,8 +106,7 @@ void fetchWeather(char *code, int pixel)
         }
         else
         {
-            Serial.print("Error code: ");
-            Serial.println(httpResponseCode);
+            Serial.printf("\nError code %d for url %s\n", httpResponseCode, url.c_str());
         }
         http.end();
 
@@ -151,9 +154,10 @@ void loop()
             // update the LED
             for (uint16_t i = 0; i < NUM_AIRPORTS; i++)
             {
-                // digitalWrite(LED_BUILTIN, HIGH);
+                digitalWrite(LED_BUILTIN, LOW); // turn on
                 fetchWeather(airportMapping[i], i);
-                digitalWrite(LED_BUILTIN, LOW);
+                delay(10);
+                digitalWrite(LED_BUILTIN, HIGH); // turn off
                 delay(10);
             }
             Serial.println("=========");
