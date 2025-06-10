@@ -38,12 +38,10 @@ include/credentials.h
 include/airports.h
 
 #PlatformIO
-.pio/*
+.pio
 
 #VSCode
-.vscode/c_cpp_properties.json
-.vscode/extensions.json
-.vscode/launch.json
+.vscode
 
 #MacOS
 .DS_Store
