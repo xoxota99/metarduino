@@ -1,0 +1,16 @@
+#ifndef __AIRPORTS_H__
+#define __AIRPORTS_H__
+// Example airport mapping file
+// Replace with your own list of airports
+
+// LED index to ICAO code mapping. Essentially, the ordering of the array
+// is the ordering of the NeoPixels strip representing the airports.
+char airportMapping[][5] = {
+    "KJFK", // New York JFK
+    "KLGA", // New York LaGuardia
+    "KEWR", // Newark
+    "KBOS", // Boston
+    "KORD"  // Chicago O'Hare
+};
+
+#endif // __AIRPORTS_H__
