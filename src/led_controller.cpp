@@ -1,8 +1,17 @@
 #include "led_controller.h"
 #include "config.h"
 
+// Static NeoPixel instance for the default constructor
+static Adafruit_NeoPixel defaultPixels(1, 0, NEO_GRB + NEO_KHZ800);
+
 LedController::LedController(uint8_t pin, uint16_t numPixels, uint8_t brightness)
-    : _pixels(numPixels, pin, NEO_GRB + NEO_KHZ800), _brightness(brightness)
+    : _pixels(*(new Adafruit_NeoPixel(numPixels, pin, NEO_GRB + NEO_KHZ800))), _brightness(brightness)
+{
+    initRuleColorMap();
+}
+
+LedController::LedController(Adafruit_NeoPixel& pixels, uint8_t brightness)
+    : _pixels(pixels), _brightness(brightness)
 {
     initRuleColorMap();
 }
@@ -39,6 +48,11 @@ uint32_t LedController::getColorForRule(const char *flightRule)
         return _ruleColorMap[rule];
     }
     return _ruleColorMap["NONE"]; // Default to 'off' if rule not found
+}
+
+uint32_t LedController::getPixelColor(uint16_t pixel)
+{
+    return _pixels.getPixelColor(pixel);
 }
 
 void LedController::initRuleColorMap()
