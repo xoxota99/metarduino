@@ -1,3 +1,4 @@
+#ifndef __AIRPORTS_H__
 #define __AIRPORTS_H__
 // Handy file for keeping your airport codes in.
 
@@ -82,3 +83,5 @@ char airportMapping[][5] = {
     "CZMD",
     "CZSJ",
     "CZTB"};
+
+#endif // __AIRPORTS_H__
