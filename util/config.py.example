@@ -1,0 +1,17 @@
+# Example configuration file for utility scripts
+# Copy this file to config.py and update with your credentials
+
+# API settings (same as in config.h)
+AVWX_API_BASE_URL = "http://avwx.rest/api/summary/"
+AVWX_API_PARAMS = "?format=json&onfail=cache&token="
+
+# API credentials
+AVWX_TOKEN = "your_avwx_token_here"  # Get from https://avwx.rest/
+
+# Filter settings - customize to your region of interest
+FILTER_COUNTRIES = ["CA"]  # Country codes to include
+FILTER_STATES = ["ON"]     # State/province codes to include
+
+# Retry settings
+MAX_RETRIES = 3            # Number of retry attempts for API calls
+RETRY_DELAY = 2            # Seconds to wait between retries

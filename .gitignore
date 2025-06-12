@@ -31,14 +31,19 @@
 *.out
 *.app
 
-#WIFI credentials (SSID / Password)
+# Credentials and sensitive information
 include/credentials.h
+util/config.py
 
 #Your specific Airports
 include/airports.h
 
-#python venv
+#python 
 venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints
+.pytest_cache/
 
 #PlatformIO
 .pio
