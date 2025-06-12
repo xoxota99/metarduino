@@ -37,6 +37,9 @@ include/credentials.h
 #Your specific Airports
 include/airports.h
 
+#python venv
+venv/
+
 #PlatformIO
 .pio
 
