@@ -64,6 +64,9 @@ The project is organized as a PlatformIO/VSCode project with several key compone
 * Parse weather information from other sources (such as [NemoWX](https://nemowx.com/)). AVWX has a [parser API](https://avwx.docs.apiary.io/#reference/0/parse-metar/parse-a-given-metar).
 * Make a version that parses TAFs, with a dimmer knob that moves the display forward / backward in time?
 * Open to other suggestions.
+* For airports where thunderstorms are reported, occasionally flash the corresponding LED to indicate a warning.
+* Airports where it is night should be displayed at half brightness.
+* For airports with gusting winds, dim/brighten the LED based on the gust speed.
 
 ## Caveats
 * The Wemos D1 Mini Pro operates at 3.3V, while NeoPixels require 5V. A level shifter is needed on the data pin, and the NeoPixels should be powered by a separate 5V supply to ensure proper operation.
